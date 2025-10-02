@@ -1,0 +1,413 @@
+openapi: 3.0.0
+info:
+  title: Smart Waste Segregation Portal API
+  description: API for managing waste segregation monitoring system
+  version: 1.0.0
+  contact:
+    name: Smart Waste Team
+    email: support@smartwaste.com
+
+servers:
+  - url: http://localhost:3000
+    description: Development server
+  - url: https://api.smartwaste.com
+    description: Production server
+
+paths:
+  /auth/register:
+    post:
+      summary: Register new user
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password, role]
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 6
+                role:
+                  type: string
+                  enum: [ulb_admin, society_admin, driver]
+                phone:
+                  type: string
+                society_id:
+                  type: integer
+      responses:
+        201:
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  token:
+                    type: string
+                  user:
+                    $ref: '#/components/schemas/User'
+
+  /auth/login:
+    post:
+      summary: Login user
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        200:
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  token:
+                    type: string
+                  user:
+                    $ref: '#/components/schemas/User'
+
+  /societies:
+    get:
+      summary: Get all societies
+      tags: [Societies]
+      security:
+        - bearerAuth: []
+      responses:
+        200:
+          description: List of societies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Society'
+
+  /societies/{id}/profile:
+    get:
+      summary: Get society profile
+      tags: [Societies]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Society profile data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  society:
+                    $ref: '#/components/schemas/Society'
+                  recentEvents:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Event'
+                  totalPenalties:
+                    type: integer
+
+  /visits/start:
+    post:
+      summary: Start a visit
+      tags: [Visits]
+      security:
+        - machineToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [society_id]
+              properties:
+                society_id:
+                  type: integer
+                gps:
+                  type: object
+                  properties:
+                    lat:
+                      type: number
+                    lng:
+                      type: number
+      responses:
+        201:
+          description: Visit started
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  visit_id:
+                    type: integer
+
+  /visits/event:
+    post:
+      summary: Record an event during visit
+      tags: [Visits]
+      security:
+        - machineToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [visit_id, inlet_type, sensor_data]
+              properties:
+                visit_id:
+                  type: integer
+                inlet_type:
+                  type: string
+                  enum: [wet, dry, mixed]
+                sensor_data:
+                  type: object
+                  properties:
+                    moisture:
+                      type: number
+                    metal_detected:
+                      type: boolean
+                    tvoc:
+                      type: number
+                    temperature:
+                      type: number
+                    weight:
+                      type: number
+                weight:
+                  type: number
+                image_url:
+                  type: string
+      responses:
+        201:
+          description: Event recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  event_id:
+                    type: integer
+                  result:
+                    type: string
+                    enum: [compliant, non_compliant]
+
+  /demo/run:
+    post:
+      summary: Run demo visit with sample events
+      tags: [Demo]
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                society_id:
+                  type: integer
+                  default: 1
+      responses:
+        200:
+          description: Demo completed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  visit_id:
+                    type: integer
+                  events_created:
+                    type: integer
+                  penalty_points_added:
+                    type: integer
+                  reward_points_added:
+                    type: integer
+
+  /ai/insights:
+    post:
+      summary: Get AI insights for society
+      tags: [AI]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                society_id:
+                  type: integer
+                eventWindowDays:
+                  type: integer
+                  default: 30
+      responses:
+        200:
+          description: AI insights generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: string
+                  chartData:
+                    type: object
+                  metrics:
+                    type: object
+
+  /payments/create:
+    post:
+      summary: Create payment order
+      tags: [Payments]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [society_id, amount]
+              properties:
+                society_id:
+                  type: integer
+                amount:
+                  type: number
+                penalty_ids:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        200:
+          description: Payment order created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  order_id:
+                    type: string
+                  amount:
+                    type: integer
+                  currency:
+                    type: string
+                  key_id:
+                    type: string
+                  payment_id:
+                    type: integer
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    machineToken:
+      type: apiKey
+      in: header
+      name: x-machine-token
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [ulb_admin, society_admin, driver]
+        society_id:
+          type: integer
+
+    Society:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        qr_code:
+          type: string
+        address:
+          type: string
+        zone:
+          type: string
+        penalty_points:
+          type: integer
+        reward_points:
+          type: integer
+        status:
+          type: string
+          enum: [active, inactive]
+
+    Event:
+      type: object
+      properties:
+        id:
+          type: integer
+        visit_id:
+          type: integer
+        inlet_type:
+          type: string
+          enum: [wet, dry, mixed]
+        sensor_data:
+          type: object
+        result:
+          type: string
+          enum: [compliant, non_compliant]
+        weight:
+          type: number
+        timestamp:
+          type: string
+          format: date-time
+
+tags:
+  - name: Authentication
+    description: User authentication endpoints
+  - name: Societies
+    description: Society management endpoints
+  - name: Visits
+    description: Visit and event tracking endpoints
+  - name: Demo
+    description: Demo functionality endpoints
+  - name: AI
+    description: AI insights and assistant endpoints
+  - name: Payments
+    description: Payment processing endpoints

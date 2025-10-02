@@ -1,0 +1,90 @@
+{
+  "common": {
+    "loading": "ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ...",
+    "error": "ਗਲਤੀ",
+    "success": "ਸਫਲਤਾ",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "save": "ਸੇਵ ਕਰੋ",
+    "delete": "ਮਿਟਾਓ",
+    "edit": "ਸੰਪਾਦਨ",
+    "view": "ਵੇਖੋ",
+    "search": "ਖੋਜ",
+    "filter": "ਫਿਲਟਰ",
+    "all": "ਸਭ",
+    "active": "ਸਰਗਰਮ",
+    "inactive": "ਨਿਸ਼ਕਿਰਿਆ",
+    "pending": "ਬਕਾਇਆ",
+    "completed": "ਪੂਰਾ",
+    "failed": "ਅਸਫਲ"
+  },
+  "auth": {
+    "login": "ਲਾਗਇਨ",
+    "register": "ਰਜਿਸਟਰ",
+    "logout": "ਲਾਗਆਉਟ",
+    "email": "ਈਮੇਲ",
+    "password": "ਪਾਸਵਰਡ",
+    "name": "ਨਾਮ",
+    "phone": "ਫੋਨ",
+    "role": "ਭੂਮਿਕਾ",
+    "loginSuccess": "ਲਾਗਇਨ ਸਫਲ",
+    "loginFailed": "ਲਾਗਇਨ ਅਸਫਲ",
+    "registerSuccess": "ਰਜਿਸਟਰੇਸ਼ਨ ਸਫਲ",
+    "registerFailed": "ਰਜਿਸਟਰੇਸ਼ਨ ਅਸਫਲ"
+  },
+  "dashboard": {
+    "title": "ਡੈਸ਼ਬੋਰਡ",
+    "totalSocieties": "ਕੁੱਲ ਸੋਸਾਇਟੀਆਂ",
+    "activeSocieties": "ਸਰਗਰਮ ਸੋਸਾਇਟੀਆਂ",
+    "penaltyPoints": "ਜੁਰਮਾਨਾ ਪੁਆਇੰਟ",
+    "rewardPoints": "ਇਨਾਮ ਪੁਆਇੰਟ",
+    "complianceRate": "ਪਾਲਣਾ ਦਰ",
+    "recentActivity": "ਹਾਲ ਦੀ ਗਤੀਵਿਧੀ"
+  },
+  "societies": {
+    "title": "ਸੋਸਾਇਟੀਆਂ",
+    "addSociety": "ਸੋਸਾਇਟੀ ਸ਼ਾਮਲ ਕਰੋ",
+    "societyName": "ਸੋਸਾਇਟੀ ਦਾ ਨਾਮ",
+    "address": "ਪਤਾ",
+    "qrCode": "ਕਿਊਆਰ ਕੋਡ",
+    "status": "ਸਥਿਤੀ",
+    "penaltyPoints": "ਜੁਰਮਾਨਾ ਪੁਆਇੰਟ",
+    "rewardPoints": "ਇਨਾਮ ਪੁਆਇੰਟ",
+    "lastCollection": "ਆਖਰੀ ਸੰਗ੍ਰਹਿ"
+  },
+  "waste": {
+    "segregation": "ਰੱਦੀ ਵੱਖਰੇਕਰਨ",
+    "wet": "ਗਿੱਲਾ ਰੱਦੀ",
+    "dry": "ਸੁੱਕਾ ਰੱਦੀ",
+    "mixed": "ਮਿਸ਼ਰਤ ਰੱਦੀ",
+    "compliant": "ਪਾਲਣਾ ਕਰਨ ਵਾਲਾ",
+    "nonCompliant": "ਗੈਰ-ਪਾਲਣਾ",
+    "moisture": "ਨਮੀ",
+    "metalDetected": "ਧਾਤ ਦਾ ਪਤਾ ਲਗਾਇਆ",
+    "temperature": "ਤਾਪਮਾਨ",
+    "weight": "ਭਾਰ"
+  },
+  "ai": {
+    "insights": "ਏਆਈ ਸੂਝ",
+    "summary": "ਸਾਰ",
+    "recommendations": "ਸਿਫਾਰਸ਼ਾਂ",
+    "generateInsights": "ਸੂਝ ਪੈਦਾ ਕਰੋ",
+    "askAssistant": "ਏਆਈ ਸਹਾਇਕ ਤੋਂ ਪੁੱਛੋ",
+    "speak": "ਬੋਲੋ",
+    "stop": "ਰੋਕੋ"
+  },
+  "payments": {
+    "title": "ਭੁਗਤਾਨ",
+    "amount": "ਰਕਮ",
+    "payNow": "ਹੁਣ ਭੁਗਤਾਨ ਕਰੋ",
+    "paymentSuccess": "ਭੁਗਤਾਨ ਸਫਲ",
+    "paymentFailed": "ਭੁਗਤਾਨ ਅਸਫਲ",
+    "penalty": "ਜੁਰਮਾਨਾ",
+    "payPenalty": "ਜੁਰਮਾਨਾ ਭੁਗਤਾਨ ਕਰੋ"
+  },
+  "demo": {
+    "runDemo": "ਡੈਮੋ ਵਿਜ਼ਿਟ ਚਲਾਓ",
+    "demoRunning": "ਡੈਮੋ ਚੱਲ ਰਿਹਾ ਹੈ...",
+    "demoCompleted": "ਡੈਮੋ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ",
+    "demoFailed": "ਡੈਮੋ ਅਸਫਲ"
+  }
+}

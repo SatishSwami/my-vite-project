@@ -1,0 +1,90 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "view": "View",
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "active": "Active",
+    "inactive": "Inactive",
+    "pending": "Pending",
+    "completed": "Completed",
+    "failed": "Failed"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "phone": "Phone",
+    "role": "Role",
+    "loginSuccess": "Login successful",
+    "loginFailed": "Login failed",
+    "registerSuccess": "Registration successful",
+    "registerFailed": "Registration failed"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalSocieties": "Total Societies",
+    "activeSocieties": "Active Societies",
+    "penaltyPoints": "Penalty Points",
+    "rewardPoints": "Reward Points",
+    "complianceRate": "Compliance Rate",
+    "recentActivity": "Recent Activity"
+  },
+  "societies": {
+    "title": "Societies",
+    "addSociety": "Add Society",
+    "societyName": "Society Name",
+    "address": "Address",
+    "qrCode": "QR Code",
+    "status": "Status",
+    "penaltyPoints": "Penalty Points",
+    "rewardPoints": "Reward Points",
+    "lastCollection": "Last Collection"
+  },
+  "waste": {
+    "segregation": "Waste Segregation",
+    "wet": "Wet Waste",
+    "dry": "Dry Waste",
+    "mixed": "Mixed Waste",
+    "compliant": "Compliant",
+    "nonCompliant": "Non-Compliant",
+    "moisture": "Moisture",
+    "metalDetected": "Metal Detected",
+    "temperature": "Temperature",
+    "weight": "Weight"
+  },
+  "ai": {
+    "insights": "AI Insights",
+    "summary": "Summary",
+    "recommendations": "Recommendations",
+    "generateInsights": "Generate Insights",
+    "askAssistant": "Ask AI Assistant",
+    "speak": "Speak",
+    "stop": "Stop"
+  },
+  "payments": {
+    "title": "Payments",
+    "amount": "Amount",
+    "payNow": "Pay Now",
+    "paymentSuccess": "Payment Successful",
+    "paymentFailed": "Payment Failed",
+    "penalty": "Penalty",
+    "payPenalty": "Pay Penalty"
+  },
+  "demo": {
+    "runDemo": "Run Demo Visit",
+    "demoRunning": "Running Demo...",
+    "demoCompleted": "Demo Completed Successfully",
+    "demoFailed": "Demo Failed"
+  }
+}

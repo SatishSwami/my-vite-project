@@ -1,0 +1,90 @@
+{
+  "common": {
+    "loading": "लोड हो रहा है...",
+    "error": "त्रुटि",
+    "success": "सफलता",
+    "cancel": "रद्द करें",
+    "save": "सहेजें",
+    "delete": "हटाएं",
+    "edit": "संपादित करें",
+    "view": "देखें",
+    "search": "खोजें",
+    "filter": "फ़िल्टर",
+    "all": "सभी",
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय",
+    "pending": "लंबित",
+    "completed": "पूर्ण",
+    "failed": "असफल"
+  },
+  "auth": {
+    "login": "लॉगिन",
+    "register": "पंजीकरण",
+    "logout": "लॉगआउट",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "name": "नाम",
+    "phone": "फोन",
+    "role": "भूमिका",
+    "loginSuccess": "लॉगिन सफल",
+    "loginFailed": "लॉगिन असफल",
+    "registerSuccess": "पंजीकरण सफल",
+    "registerFailed": "पंजीकरण असफल"
+  },
+  "dashboard": {
+    "title": "डैशबोर्ड",
+    "totalSocieties": "कुल सोसाइटी",
+    "activeSocieties": "सक्रिय सोसाइटी",
+    "penaltyPoints": "दंड अंक",
+    "rewardPoints": "पुरस्कार अंक",
+    "complianceRate": "अनुपालन दर",
+    "recentActivity": "हाल की गतिविधि"
+  },
+  "societies": {
+    "title": "सोसाइटी",
+    "addSociety": "सोसाइटी जोड़ें",
+    "societyName": "सोसाइटी का नाम",
+    "address": "पता",
+    "qrCode": "क्यूआर कोड",
+    "status": "स्थिति",
+    "penaltyPoints": "दंड अंक",
+    "rewardPoints": "पुरस्कार अंक",
+    "lastCollection": "अंतिम संग्रह"
+  },
+  "waste": {
+    "segregation": "कचरा पृथक्करण",
+    "wet": "गीला कचरा",
+    "dry": "सूखा कचरा",
+    "mixed": "मिश्रित कचरा",
+    "compliant": "अनुपालित",
+    "nonCompliant": "गैर-अनुपालित",
+    "moisture": "नमी",
+    "metalDetected": "धातु का पता चला",
+    "temperature": "तापमान",
+    "weight": "वजन"
+  },
+  "ai": {
+    "insights": "एआई अंतर्दृष्टि",
+    "summary": "सारांश",
+    "recommendations": "सिफारिशें",
+    "generateInsights": "अंतर्दृष्टि उत्पन्न करें",
+    "askAssistant": "एआई सहायक से पूछें",
+    "speak": "बोलें",
+    "stop": "रोकें"
+  },
+  "payments": {
+    "title": "भुगतान",
+    "amount": "राशि",
+    "payNow": "अभी भुगतान करें",
+    "paymentSuccess": "भुगतान सफल",
+    "paymentFailed": "भुगतान असफल",
+    "penalty": "दंड",
+    "payPenalty": "दंड का भुगतान करें"
+  },
+  "demo": {
+    "runDemo": "डेमो विज़िट चलाएं",
+    "demoRunning": "डेमो चल रहा है...",
+    "demoCompleted": "डेमो सफलतापूर्वक पूर्ण",
+    "demoFailed": "डेमो असफल"
+  }
+}
